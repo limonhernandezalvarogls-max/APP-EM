@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Escuela Management Operations</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<main class="app-main">
+  <div class="page-head">
+    <div>
+      <h2>Panel operativo</h2>
+      <p>Visión global de agencias, gestiones y carga de trabajo</p>
+    </div>
+    <div class="ms-auto">
+      <button class="btn btn-ghost btn-sm" id="btnRefresh"><i class="fa-solid fa-rotate me-2"></i>Actualizar</button>
+      <a href="gestiones.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-2"></i>Nueva gestión</a>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card-soft">
+      <div class="card-head"><h3><i class="fa-solid fa-chart-pie me-2" style="color:#FFC000"></i>Gestiones por estado</h3></div>
+      <div class="card-body"><div class="chart-box"><canvas id="chEstado"></canvas></div></div>
+    </div>
+    <div class="card-soft">
+      <div class="card-head"><h3><i class="fa-solid fa-building-columns me-2" style="color:#061AB1"></i>Carga por división</h3></div>
+      <div class="card-body"><div class="chart-box"><canvas id="chDivision"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card-soft">
+      <div class="card-head"><h3><i class="fa-solid fa-layer-group me-2" style="color:#0A2EE0"></i>Distribución por tipo</h3></div>
+      <div class="card-body"><div class="chart-box sm"><canvas id="chTipo"></canvas></div></div>
+    </div>
+    <div class="card-soft">
+      <div class="card-head"><h3><i class="fa-solid fa-bars-progress me-2" style="color:#FFD100"></i>Avance por división</h3></div>
+      <div class="card-body" id="barras"></div>
+    </div>
+  </div>
+
+  <div class="card-soft">
+    <div class="card-head">
+      <h3><i class="fa-solid fa-clock-rotate-left me-2" style="color:#061AB1"></i>Últimas gestiones</h3>
+      <a href="gestiones.html" class="ms-auto btn btn-ghost btn-sm">Ver todas</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-soft align-middle">
+        <thead><tr><th>Código</th><th>Gestión</th><th>Agencia</th><th>Estado</th><th>Prioridad</th><th>Fecha</th></tr></thead>
+        <tbody id="ultimas"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

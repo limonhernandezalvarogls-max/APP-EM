@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración · Escuela Management Operations</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<main class="app-main">
+  <div class="page-head">
+    <div>
+      <h2>Configuración y documentación</h2>
+      <p>Perfil, seguridad, documentación corporativa y notificaciones</p>
+    </div>
+  </div>
+
+  <div class="tabs-line">
+    <button class="active" data-tab="perfil"><i class="fa-solid fa-user me-2"></i>Mi perfil</button>
+    <button data-tab="seguridad"><i class="fa-solid fa-shield-halved me-2"></i>Seguridad</button>
+    <button data-tab="docs"><i class="fa-solid fa-folder-open me-2"></i>Documentación</button>
+    <button data-tab="notif"><i class="fa-regular fa-bell me-2"></i>Notificaciones</button>
+  </div>
+
+  <section id="tab-perfil">
+    <div class="grid-2">
+      <div class="card-soft">
+        <div class="card-head"><h3>Datos del usuario</h3></div>
+        <div class="card-body">
+          <form id="formPerfil">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                <input class="form-control" id="c_nombre" required maxlength="60">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input class="form-control" id="c_apellidos" maxlength="80">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input class="form-control" id="c_email" disabled>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input class="form-control" id="c_telefono" maxlength="20">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Rol</label>
+                <input class="form-control" id="c_rol" disabled>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">División</label>
+                <input class="form-control" id="c_division" disabled>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-3" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+      <div class="card-soft">
+        <div class="card-head"><h3>Resumen de actividad</h3></div>
+        <div class="card-body" id="resumen"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-seguridad" hidden>
+    <div class="grid-2">
+      <div class="card-soft">
+        <div class="card-head"><h3>Cambiar contraseña</h3></div>
+        <div class="card-body">
+          <form id="formPass">
+            <div class="mb-3">
+              <label class="form-label">Nueva contraseña</label>
+              <input type="password" class="form-control" id="c_pass1" minlength="6" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Repetir contraseña</label>
+              <input type="password" class="form-control" id="c_pass2" minlength="6" required>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-key me-2"></i>Actualizar contraseña</button>
+          </form>
+        </div>
+      </div>
+      <div class="card-soft">
+        <div class="card-head"><h3>Sesión</h3></div>
+        <div class="card-body">
+          <p class="text-muted" style="font-size:13px">Cierra la sesión en este dispositivo. El token se renueva automáticamente mientras la sesión esté activa.</p>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-docs" hidden>
+    <div class="grid-2">
+      <div class="card-soft">
+        <div class="card-head"><h3>Documentación disponible</h3></div>
+        <div class="table-wrap">
+          <table class="table table-soft align-middle">
+            <thead><tr><th>Documento</th><th>Categoría</th><th>Fecha</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody id="listaDocs"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-soft" id="boxDocForm">
+        <div class="card-head"><h3>Nuevo documento</h3></div>
+        <div class="card-body">
+          <form id="formDoc">
+            <div class="mb-3">
+              <label class="form-label">Título</label>
+              <input class="form-control" id="doc_titulo" required maxlength="120">
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Categoría</label>
+                <select class="form-select" id="doc_categoria">
+                  <option value="procedimientos">Procedimientos</option>
+                  <option value="calidad">Calidad</option>
+                  <option value="legal">Legal</option>
+                  <option value="general">General</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">URL</label>
+                <input class="form-control" id="doc_url" placeholder="https://..." maxlength="300">
+              </div>
+            </div>
+            <div class="mt-3">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" id="doc_desc" rows="2" maxlength="300"></textarea>
+            </div>
+            <button class="btn btn-primary mt-3" type="submit"><i class="fa-solid fa-plus me-2"></i>Añadir documento</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-notif" hidden>
+    <div class="card-soft">
+      <div class="card-head"><h3>Notificaciones</h3><button class="ms-auto btn btn-ghost btn-sm" id="btnLeerTodas"><i class="fa-solid fa-check-double me-2"></i>Marcar todas como leídas</button></div>
+      <div class="table-wrap">
+        <table class="table table-soft align-middle">
+          <thead><tr><th>Título</th><th>Mensaje</th><th>Fecha</th><th>Estado</th></tr></thead>
+          <tbody id="listaNotif"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const p = await initPage('configuracion.html');
+  if (!p) return;
+
+  document.querySelectorAll('.tabs-line button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs-line button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    ['perfil', 'seguridad', 'docs', 'notif'].forEach(t => document.getElementById('tab-' + t).hidden = t !== b.dataset.tab);
+  }));
+
+  document.getElementById('c_nombre').value = p.nombre || '';
+  document.getElementById('c_apellidos').value = p.apellidos || '';
+  document.getElementById('c_email').value = p.email || '';
+  document.getElementById('c_telefono').value = p.telefono || '';
+  document.getElementById('c_rol').value = ROL_LABEL[p.rol] || p.rol;
+  document.getElementById('c_division').value = p.divisiones ? p.divisiones.nombre : '—';
+
+  try {
+    const ges = await DB.gestiones();
+    const pen = await DB.pendientes();
+    document.getElementById('resumen').innerHTML = `
+      <div class="div-stats" style="gap:24px">
+        <div><b>${ges.length}</b><small>Gestiones visibles</small></div>
+        <div><b>${ges.filter(g => ['abierta', 'en_proceso', 'pendiente'].includes(g.estado)).length}</b><small>Abiertas</small></div>
+        <div><b>${pen.filter(x => x.estado !== 'completado').length}</b><small>Pendientes</small></div>
+      </div>
+      <hr>
+      <p class="mb-1" style="font-size:13px"><b>Último acceso:</b> ${fmt.dt(p.ultimo_acceso || new Date())}</p>
+      <p class="mb-0" style="font-size:13px"><b>Cuenta creada:</b> ${fmt.date(p.created_at)}</p>`;
+  } catch (e) { }
+
+  bindForm('#formPerfil', async () => {
+    const payload = {
+      nombre: document.getElementById('c_nombre').value.trim(),
+      apellidos: document.getElementById('c_apellidos').value.trim(),
+      telefono: document.getElementById('c_telefono').value.trim() || null
+    };
+    await sb.from('profiles').update(payload).eq('id', p.id).then(ok);
+    toast('Perfil actualizado');
+    STATE.perfil.nombre = payload.nombre;
+    STATE.perfil.apellidos = payload.apellidos;
+  });
+
+  bindForm('#formPass', async () => {
+    const a = document.getElementById('c_pass1').value;
+    const b = document.getElementById('c_pass2').value;
+    if (a !== b) { toast('Las contraseñas no coinciden', 'warning'); return; }
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) throw error;
+    toast('Contraseña actualizada');
+    document.getElementById('formPass').reset();
+  });
+
+  if (!isAdmin()) document.getElementById('boxDocForm').hidden = true;
+
+  async function cargarDocs() {
+    try {
+      const d = await DB.documentos();
+      document.getElementById('listaDocs').innerHTML = d.map(x => `
+        <tr>
+          <td><div class="t-title">${esc(x.titulo)}</div><div class="t-sub">${esc(x.descripcion || '')}</div></td>
+          <td><span class="chip">${esc(cap(x.categoria || 'general'))}</span></td>
+          <td class="mono">${fmt.date(x.created_at)}</td>
+          <td class="text-end">
+            ${x.url && x.url !== '#' ? `<a class="btn btn-ghost btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+            ${isAdmin() ? `<button class="btn btn-ghost btn-sm text-danger" onclick="borrarDoc('${x.id}')"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </td>
+        </tr>`).join('') || '<tr><td colspan="4"><div class="table-empty"><i class="fa-regular fa-folder-open"></i>Sin documentos</div></td></tr>';
+    } catch (e) { }
+  }
+  cargarDocs();
+
+  bindForm('#formDoc', async () => {
+    await sb.from('documentos').insert({
+      titulo: document.getElementById('doc_titulo').value.trim(),
+      categoria: document.getElementById('doc_categoria').value,
+      url: document.getElementById('doc_url').value.trim() || null,
+      descripcion: document.getElementById('doc_desc').value.trim() || null,
+      created_by: p.id
+    }).then(ok);
+    document.getElementById('formDoc').reset();
+    toast('Documento añadido');
+    cargarDocs();
+  });
+
+  window.borrarDoc = async id => {
+    if (!await confirmar('¿Eliminar este documento?')) return;
+    try { await sb.from('documentos').delete().eq('id', id).then(ok); toast('Documento eliminado'); cargarDocs(); }
+    catch (e) { toastErr(e); }
+  };
+
+  async function cargarNotif() {
+    try {
+      const n = await DB.notificaciones();
+      document.getElementById('listaNotif').innerHTML = n.map(x => `
+        <tr>
+          <td><div class="t-title">${esc(x.titulo)}</div></td>
+          <td>${esc(x.mensaje || '—')}</td>
+          <td class="mono">${fmt.dt(x.created_at)}</td>
+          <td>${x.leida ? '<span class="badge-soft st-cerrada">Leída</span>' : '<span class="badge-soft st-pendiente">Nueva</span>'}</td>
+        </tr>`).join('') || '<tr><td colspan="4"><div class="table-empty"><i class="fa-regular fa-bell"></i>Sin notificaciones</div></td></tr>';
+    } catch (e) { }
+  }
+  cargarNotif();
+
+  document.getElementById('btnLeerTodas').addEventListener('click', async () => {
+    try {
+      await sb.from('notificaciones').update({ leida: true }).eq('user_id', p.id).eq('leida', false).then(ok);
+      toast('Notificaciones marcadas como leídas');
+      cargarNotif();
+      loadNotifs();
+    } catch (e) { toastErr(e); }
+  });
+
+  await sb.from('profiles').update({ ultimo_acceso: new Date().toISOString() }).eq('id', p.id);
+});
+</script>
+</body>
+</html>
+

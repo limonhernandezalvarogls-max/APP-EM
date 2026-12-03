@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestiones · Escuela Management Operations</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<main class="app-main">
+  <div class="page-head">
+    <div>
+      <h2>Gestiones</h2>
+      <p>Incidencias, tareas, auditorías, visitas, proyectos y mejoras</p>
+    </div>
+    <div class="ms-auto">
+      <button class="btn btn-ghost btn-sm" id="btnExport"><i class="fa-solid fa-file-csv me-2"></i>Exportar</button>
+      <button class="btn btn-primary btn-sm" id="btnNueva"><i class="fa-solid fa-plus me-2"></i>Nueva gestión</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="toolbar">
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input class="form-control" id="q" placeholder="Buscar por código, título o agencia">
+    </div>
+    <select class="form-select" id="fDivision" style="max-width:210px"></select>
+    <select class="form-select" id="fAgencia" style="max-width:210px"></select>
+    <select class="form-select" id="fTipo" style="max-width:160px"></select>
+    <select class="form-select" id="fEstado" style="max-width:160px"></select>
+    <select class="form-select" id="fPrioridad" style="max-width:150px"></select>
+    <button class="btn btn-ghost btn-sm" id="btnClear"><i class="fa-solid fa-filter-circle-xmark me-2"></i>Limpiar</button>
+  </div>
+
+  <div class="card-soft">
+    <div class="table-wrap">
+      <table class="table table-soft align-middle">
+        <thead>
+          <tr><th>Código</th><th>Gestión</th><th>Agencia</th><th>Tipo</th><th>Estado</th><th>Prioridad</th><th>Límite</th><th>Responsable</th><th class="text-end">Acciones</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="modalGestion" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <form class="modal-content" id="formGestion">
+      <div class="modal-header">
+        <h5 class="modal-title" id="mTitle">Nueva gestión</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="g_id">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Título</label>
+            <input class="form-control" id="g_titulo" required maxlength="140">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" id="g_tipo"></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Estado</label>
+            <select class="form-select" id="g_estado"></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Prioridad</label>
+            <select class="form-select" id="g_prioridad"></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">División</label>
+            <select class="form-select" id="g_division" required></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Agencia</label>
+            <select class="form-select" id="g_agencia"></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Fecha</label>
+            <input type="date" class="form-control" id="g_fecha">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Fecha límite</label>
+            <input type="date" class="form-control" id="g_limite">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Importe (€)</label>
+            <input type="number" step="0.01" min="0" class="form-control" id="g_importe" value="0">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Responsable</label>
+            <select class="form-select" id="g_responsable"></select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" id="g_descripcion" rows="3" maxlength="1000"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar gestión</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gestiones.js"></script>
+</body>
+</html>
+
+
+
